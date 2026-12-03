@@ -5,5 +5,4 @@ import java.util.UUID;
 public record CustomerInvoiceResponse(
         UUID publicId,
         String fullName
-) {
-}
+) {}

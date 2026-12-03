@@ -8,7 +8,9 @@ import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @EqualsAndHashCode(callSuper = true)
@@ -70,5 +72,5 @@ public class InvoiceHeader extends BaseEntity {
     private LocalDateTime voidedAt; // English for: Fecha en la que se anula la factura
 
     @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<InvoiceLine> lines = new HashSet<>();
+    private List<InvoiceLine> lines = new ArrayList<>();
 }
