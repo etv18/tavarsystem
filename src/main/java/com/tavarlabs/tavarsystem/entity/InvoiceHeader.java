@@ -71,6 +71,6 @@ public class InvoiceHeader extends BaseEntity {
     @Column(name = "voided_at")
     private LocalDateTime voidedAt; // English for: Fecha en la que se anula la factura
 
-    @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "invoiceHeader", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<InvoiceLine> lines = new ArrayList<>();
 }
