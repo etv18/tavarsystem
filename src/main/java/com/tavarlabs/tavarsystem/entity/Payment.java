@@ -1,5 +1,6 @@
 package com.tavarlabs.tavarsystem.entity;
 
+import com.tavarlabs.tavarsystem.enums.PaymentMethod;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,7 +19,7 @@ public class Payment extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 100, unique = true)
-    private String method; // ENUM: CASH, CARD, TRANSFER
+    private PaymentMethod method; // ENUM: CASH, CARD, TRANSFER
 
     @Column(name = "amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
