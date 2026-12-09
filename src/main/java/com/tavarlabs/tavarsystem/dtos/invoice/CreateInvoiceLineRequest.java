@@ -16,5 +16,5 @@ public record CreateInvoiceLineRequest (
         BigDecimal quantity,
 
         @NotNull @DecimalMin(value = "0.00") @Digits(integer = 10, fraction = 2)
-        BigDecimal discount
+        BigDecimal discountRate
 ){}
