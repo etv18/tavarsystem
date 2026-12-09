@@ -10,8 +10,9 @@ public record InvoiceLineResponse(
         ItemInvoiceLineResponse item,
         BigDecimal quantity,
         BigDecimal unitPrice,
-        BigDecimal discount,
-        String taxRate,
+        BigDecimal discountRate,
+        BigDecimal discountAmount,
+        BigDecimal taxRate,
         BigDecimal lineTotal,
         BigDecimal lineItbis
 ){}
