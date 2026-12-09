@@ -27,12 +27,18 @@ public class InvoiceLine extends BaseEntity {
     @Column(name = "unit_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal unitPrice = BigDecimal.ZERO; // snapshot at time of sale
 
-    @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal discount = BigDecimal.ZERO;
+    @Column(name = "discount_amount", nullable = false, precision = 12, scale = 2)
+    private BigDecimal discountAmount = BigDecimal.ZERO;
+
+    @Column(name = "discount_rate", nullable = false, precision = 1, scale = 2)
+    private BigDecimal discountRate = BigDecimal.ZERO;
 
     @ManyToOne
     @JoinColumn(name = "tax_type_id", nullable = false)
     private TaxType taxType; // snapshot, not live from item
+
+    @Column(name = "line_subtotal", nullable = false, precision = 12, scale = 2)
+    private BigDecimal lineSubTotal;
 
     @Column(name = "line_total", nullable = false, precision = 12, scale = 2)
     private BigDecimal lineTotal;
