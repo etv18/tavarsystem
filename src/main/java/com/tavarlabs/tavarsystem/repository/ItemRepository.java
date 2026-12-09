@@ -17,4 +17,7 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     @Query("SELECT i FROM Item i WHERE i.deleted = false")
     List<Item> findAllUndeleted();
+
+    @Query("SELECT i FROM Item i WHERE i.deleted = false AND i.publicId IN :publicIds")
+    List<Item> findAllUndeletedByPublicIds(List<UUID> publicIds);
 }
