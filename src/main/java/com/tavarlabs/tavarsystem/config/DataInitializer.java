@@ -27,7 +27,8 @@ public class DataInitializer {
             IndividualRepository individualRepo,
             RoleRepository roleRepo,
             ActionRepository actionRepo,
-            UserActionRepository userActionRepo
+            UserActionRepository userActionRepo,
+            CustomerRepository customerRepo
     ){
         return args -> {
             User savedAdmin = userRepo.findUndeletedByUsername("admin").orElse(null);
@@ -86,6 +87,10 @@ public class DataInitializer {
 
             userActionRepo.saveAll(List.of(ac1, ac2));
 
+            Customer customer = new Customer();
+            customer.setIndividual(newIndividual);
+            customerRepo.save(customer);
+
             System.out.println("---------------> User data saved!!");
         };
     }
@@ -102,14 +107,13 @@ public class DataInitializer {
 
             // ---------- TAX TYPES (ITBIS) ----------
             List<TaxType> taxTypes = taxTypeRepo.saveAll(List.of(
-                    TaxType.builder().name("ITBIS_18").build(),
-                    TaxType.builder().name("ITBIS_16").build(),
-                    TaxType.builder().name("ITBIS_0").build(),
-                    TaxType.builder().name("EXENTO").build()
+                    TaxType.builder().name("ITBIS_18").rate(new BigDecimal("0.18")).build(),
+                    TaxType.builder().name("ITBIS_16").rate(new BigDecimal("0.16")).build(),
+                    TaxType.builder().name("EXENTO").rate(BigDecimal.ZERO).build()
             ));
             TaxType itbis18 = taxTypes.get(0);
             TaxType itbis16 = taxTypes.get(1);
-            TaxType exento  = taxTypes.get(3);
+            TaxType exento  = taxTypes.get(2);
 
             // ---------- CATEGORIES ----------
             // Parents must be saved BEFORE their children. CategoryRepository.parent has no
